@@ -1,0 +1,81 @@
+project:
+  name: "Constrained Multi-Objective Optimization of Compact MLPs for Edge Digit Recognition"
+  repo_name: "mlp-constrained-multiobjective-optimization"
+  github_url: "https://github.com/huudong2204-source/mlp-constrained-multiobjective-optimization"
+  version: "1.0.0"
+
+dataset:
+  name: "UCI Optical Recognition of Handwritten Digits"
+  doi: "10.24432/C50P49"
+  test_size: 0.20
+  n_cv_splits: 5
+  split_seed: 42
+
+training:
+  epochs: 28
+  use_cosine_lr: true
+  optimizer_study_epochs: 50
+  latency_batch_size: 32
+  latency_warmup_runs: 40
+  latency_timed_runs: 250
+
+search_space:
+  h1_choices: [16, 24, 32, 48, 64, 96, 128, 192, 256]
+  h2_choices: [0, 16, 24, 32, 48, 64, 96, 128]
+  dropout_bounds: [0.0, 0.50]
+  lr_bounds: [0.0005, 0.08]
+  weight_decay_bounds: [0.000001, 0.01]
+  batch_size_choices: [64, 128, 256]
+  optimizer_choices: ["SGD+Momentum", "AdamW"]
+
+constraints:
+  max_params: 8192           # g1(x) = P(x) - 8192 <= 0  (exact 32.0 KiB FP32 MCU SRAM budget; 37/72 = 51.4% archs feasible)
+  max_latency_ms: 0.12       # g2(x) = L_p50(x) - 0.12 <= 0  (batch-32 CPU median inference latency)
+  max_gen_gap: 0.030         # g3(x) = (Acc_train - Acc_val) - 0.030 <= 0  (3.0% max generalization gap under model.eval())
+
+baselines:
+  default_unconstrained:
+    name: "Baseline-Default (128-64, AdamW)"
+    h1: 128
+    h2: 64
+    dropout: 0.20
+    lr: 0.002
+    weight_decay: 0.0001
+    batch_size: 64
+    optimizer: "AdamW"
+  compact_heuristic:
+    name: "Baseline-Compact (64-32, AdamW)"
+    h1: 64
+    h2: 32
+    dropout: 0.10
+    lr: 0.002
+    weight_decay: 0.0001
+    batch_size: 64
+    optimizer: "AdamW"
+
+optimization:
+  budget_evals: 32           # Identical CV evaluation budget per run across RandomSearch, GP-CEI, NSGA-II
+  seeds: [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010]   # S=10 matched seeds (min exact Wilcoxon p = 0.00195 < 0.01)
+  n_parallel_workers: 8
+  gp_cei:
+    n_initial_lhs: 8
+    n_candidates: 2000
+    xi: 0.001
+  nsga2:
+    pop_size: 8              # 8 individuals * 4 generations = 32 exact evaluations
+    n_generations: 4
+    crossover_prob: 0.90
+    mutation_prob: 0.25
+  pareto_extended:
+    pop_size: 16
+    n_generations: 5         # 80 evaluations for rich multi-objective Pareto front
+    seed: 101
+  hv_norm_ref_point: [0.20, 1.05]
+
+sensitivity:
+  param_budgets: [2500, 4500, 6500, 8192, 12000, 20000, 55000]
+  gap_thresholds: [0.020, 0.025, 0.030, 0.040]
+
+final_evaluation:
+  n_test_seeds: 10
+  test_seeds: [11, 22, 33, 44, 55, 66, 77, 88, 99, 110]

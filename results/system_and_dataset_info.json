@@ -1,0 +1,68 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "cpu_logical_cores": 16,
+    "ram_gb": 25.15,
+    "cuda_available": false
+  },
+  "software": {
+    "python": "3.14.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "torch": "2.12.1+cpu"
+  },
+  "dataset": {
+    "name": "UCI Optical Recognition of Handwritten Digits",
+    "source": "UCI Machine Learning Repository via sklearn.datasets.load_digits",
+    "citation": "Alpaydin, E., & Kaynak, C. (1998). Optical Recognition of Handwritten Digits.",
+    "doi": "10.24432/C50P49",
+    "license": "CC BY 4.0",
+    "n_samples_total": 1797,
+    "n_samples_dev": 1437,
+    "n_samples_test": 360,
+    "n_features": 64,
+    "n_classes": 10,
+    "n_splits": 5,
+    "split_seed": 42,
+    "class_counts_total": {
+      "0": 178,
+      "1": 182,
+      "2": 177,
+      "3": 183,
+      "4": 181,
+      "5": 182,
+      "6": 181,
+      "7": 179,
+      "8": 174,
+      "9": 180
+    },
+    "class_counts_test": {
+      "0": 36,
+      "1": 36,
+      "2": 35,
+      "3": 37,
+      "4": 36,
+      "5": 37,
+      "6": 36,
+      "7": 36,
+      "8": 35,
+      "9": 36
+    }
+  },
+  "zero_variance_dev_pixels": [
+    0,
+    32,
+    39
+  ],
+  "search_space_audit": {
+    "total_arch_combinations": 72,
+    "g1_feasible_arch_combinations": 37,
+    "g1_feasibility_ratio": 0.5139,
+    "max_params_budget": 8192,
+    "max_size_kb_budget": 32.0,
+    "max_latency_ms": 0.12,
+    "max_gen_gap": 0.03
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "by_method": {
+    "GP-CEI": {
+      "best_val_macro_f1_mean": 0.9751170590483186,
+      "best_val_macro_f1_std": 0.002226907091855784,
+      "best_val_macro_f1_min": 0.970051142579973,
+      "best_val_macro_f1_max": 0.9783746070918529,
+      "best_val_error_mean": 0.024882940951681344,
+      "best_val_error_std": 0.002226907091855784,
+      "final_norm_hv_mean": 0.13772127886961638,
+      "final_norm_hv_std": 0.01659097870049871,
+      "auc_norm_hv_mean": 0.09268660122175854,
+      "feasibility_rate_mean": 0.340625,
+      "feasibility_rate_std": 0.13295029616364154,
+      "ttff_mean": 6.9,
+      "wall_time_sec_mean": 233.74713826999968
+    },
+    "NSGA-II": {
+      "best_val_macro_f1_mean": 0.9594232243201505,
+      "best_val_macro_f1_std": 0.0218827445454308,
+      "best_val_macro_f1_min": 0.9046461283751583,
+      "best_val_macro_f1_max": 0.9756474387859188,
+      "best_val_error_mean": 0.040576775679849617,
+      "best_val_error_std": 0.021882744545430797,
+      "final_norm_hv_mean": 0.12549181761833156,
+      "final_norm_hv_std": 0.02431469434612287,
+      "auc_norm_hv_mean": 0.08941780651346268,
+      "feasibility_rate_mean": 0.321875,
+      "feasibility_rate_std": 0.16140792223776101,
+      "ttff_mean": 8.5,
+      "wall_time_sec_mean": 177.59673059999986
+    },
+    "RandomSearch": {
+      "best_val_macro_f1_mean": 0.8547980383503979,
+      "best_val_macro_f1_std": 0.167408844943294,
+      "best_val_macro_f1_min": 0.41740047534110436,
+      "best_val_macro_f1_max": 0.9741858826657233,
+      "best_val_error_mean": 0.1452019616496021,
+      "best_val_error_std": 0.167408844943294,
+      "final_norm_hv_mean": 0.05616440189875056,
+      "final_norm_hv_std": 0.04298825751822777,
+      "auc_norm_hv_mean": 0.0326394264878334,
+      "feasibility_rate_mean": 0.071875,
+      "feasibility_rate_std": 0.03310468454598063,
+      "ttff_mean": 12.8,
+      "wall_time_sec_mean": 234.49537337999982
+    }
+  },
+  "pairwise_error": [
+    {
+      "comparison": "GP-CEI vs RandomSearch",
+      "mean_a": 0.024882940951681344,
+      "std_a": 0.002226907091855784,
+      "mean_b": 0.1452019616496021,
+      "std_b": 0.167408844943294,
+      "mean_diff_a_minus_b": -0.12031902069792078,
+      "paired_t_stat": -2.2665092922592884,
+      "paired_t_pvalue": 0.049645566527669875,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 0.001953125,
+      "cliffs_delta": -0.94,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.005859375
+    },
+    {
+      "comparison": "GP-CEI vs NSGA-II",
+      "mean_a": 0.024882940951681344,
+      "std_a": 0.002226907091855784,
+      "mean_b": 0.040576775679849617,
+      "std_b": 0.021882744545430797,
+      "mean_diff_a_minus_b": -0.015693834728168276,
+      "paired_t_stat": -2.2535340141617852,
+      "paired_t_pvalue": 0.05070960293065329,
+      "wilcoxon_stat": 5.0,
+      "wilcoxon_pvalue": 0.01953125,
+      "cliffs_delta": -0.76,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.0390625
+    },
+    {
+      "comparison": "NSGA-II vs RandomSearch",
+      "mean_a": 0.040576775679849617,
+      "std_a": 0.021882744545430797,
+      "mean_b": 0.1452019616496021,
+      "std_b": 0.167408844943294,
+      "mean_diff_a_minus_b": -0.1046251859697525,
+      "paired_t_stat": -1.8989671035557878,
+      "paired_t_pvalue": 0.09003665954046156,
+      "wilcoxon_stat": 6.0,
+      "wilcoxon_pvalue": 0.02734375,
+      "cliffs_delta": -0.66,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.0390625
+    }
+  ],
+  "pairwise_hv": [
+    {
+      "comparison": "GP-CEI vs RandomSearch",
+      "mean_a": 0.13772127886961638,
+      "std_a": 0.01659097870049871,
+      "mean_b": 0.05616440189875056,
+      "std_b": 0.04298825751822777,
+      "mean_diff_a_minus_b": 0.0815568769708658,
+      "paired_t_stat": 5.921554728660548,
+      "paired_t_pvalue": 0.00022303877039287151,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 0.001953125,
+      "cliffs_delta": 0.96,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.005859375
+    },
+    {
+      "comparison": "GP-CEI vs NSGA-II",
+      "mean_a": 0.13772127886961638,
+      "std_a": 0.01659097870049871,
+      "mean_b": 0.12549181761833156,
+      "std_b": 0.02431469434612287,
+      "mean_diff_a_minus_b": 0.012229461251284799,
+      "paired_t_stat": 1.1773866692300876,
+      "paired_t_pvalue": 0.2692377852724835,
+      "wilcoxon_stat": 16.0,
+      "wilcoxon_pvalue": 0.275390625,
+      "cliffs_delta": 0.36,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.275390625
+    },
+    {
+      "comparison": "NSGA-II vs RandomSearch",
+      "mean_a": 0.12549181761833156,
+      "std_a": 0.02431469434612287,
+      "mean_b": 0.05616440189875056,
+      "std_b": 0.04298825751822777,
+      "mean_diff_a_minus_b": 0.06932741571958101,
+      "paired_t_stat": 3.868495187438042,
+      "paired_t_pvalue": 0.0037974813899203266,
+      "wilcoxon_stat": 3.0,
+      "wilcoxon_pvalue": 0.009765625,
+      "cliffs_delta": 0.86,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.01953125
+    }
+  ],
+  "pairwise_feas_rate": [
+    {
+      "comparison": "GP-CEI vs RandomSearch",
+      "mean_a": 0.340625,
+      "std_a": 0.13295029616364154,
+      "mean_b": 0.071875,
+      "std_b": 0.03310468454598063,
+      "mean_diff_a_minus_b": 0.26875,
+      "paired_t_stat": 6.52381041277184,
+      "paired_t_pvalue": 0.00010841077721551315,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 0.001953125,
+      "cliffs_delta": 1.0,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.005859375
+    },
+    {
+      "comparison": "GP-CEI vs NSGA-II",
+      "mean_a": 0.340625,
+      "std_a": 0.13295029616364154,
+      "mean_b": 0.321875,
+      "std_b": 0.16140792223776101,
+      "mean_diff_a_minus_b": 0.01875,
+      "paired_t_stat": 0.2534457226662685,
+      "paired_t_pvalue": 0.8056184291683282,
+      "wilcoxon_stat": 22.0,
+      "wilcoxon_pvalue": 1.0,
+      "cliffs_delta": 0.04,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 1.0
+    },
+    {
+      "comparison": "NSGA-II vs RandomSearch",
+      "mean_a": 0.321875,
+      "std_a": 0.16140792223776101,
+      "mean_b": 0.071875,
+      "std_b": 0.03310468454598063,
+      "mean_diff_a_minus_b": 0.25,
+      "paired_t_stat": 4.411287732562847,
+      "paired_t_pvalue": 0.0016924277478858744,
+      "wilcoxon_stat": 2.0,
+      "wilcoxon_pvalue": 0.005859375,
+      "cliffs_delta": 0.83,
+      "n_pairs": 10,
+      "wilcoxon_holm_pvalue": 0.01171875
+    }
+  ],
+  "friedman_error": {
+    "methods": [
+      "RandomSearch",
+      "GP-CEI",
+      "NSGA-II"
+    ],
+    "n_seeds": 10,
+    "friedman_stat": 12.800000000000011,
+    "friedman_pvalue": 0.0016615572731739255
+  },
+  "friedman_hv": {
+    "methods": [
+      "RandomSearch",
+      "GP-CEI",
+      "NSGA-II"
+    ],
+    "n_seeds": 10,
+    "friedman_stat": 12.800000000000011,
+    "friedman_pvalue": 0.0016615572731739255
+  },
+  "friedman_feas_rate": {
+    "methods": [
+      "RandomSearch",
+      "GP-CEI",
+      "NSGA-II"
+    ],
+    "n_seeds": 10,
+    "friedman_stat": 12.461538461538467,
+    "friedman_pvalue": 0.001967937516170981
+  }
+}
